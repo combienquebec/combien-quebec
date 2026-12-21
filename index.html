@@ -205,8 +205,8 @@
 
     <section class="resultado" aria-live="polite">
       <div class="linha"><span id="t-l-sub"></span><span class="valor" id="subtotal">CA$ 0,00</span></div>
-      <div class="linha"><span>TPS (5%)</span><span class="valor" id="tps">CA$ 0,00</span></div>
-      <div class="linha"><span>TVQ (9,975%)</span><span class="valor" id="tvq">CA$ 0,00</span></div>
+      <div class="linha"><span id="t-l-tps">TPS (5 %)</span><span class="valor" id="tps">CA$ 0,00</span></div>
+      <div class="linha"><span id="t-l-tvq">TVQ (9,975 %)</span><span class="valor" id="tvq">CA$ 0,00</span></div>
       <div class="linha"><span id="t-l-gorjeta"></span><span class="valor" id="gorjeta">CA$ 0,00</span></div>
       <div class="linha total"><span id="t-l-total"></span><span class="valor" id="total">CA$ 0,00</span></div>
     </section>
@@ -290,12 +290,14 @@
         lSub: "Prix avant taxes",
         lGorjeta: "Pourboire",
         lTotal: "Total à payer",
+        lTps: "TPS (5 %)",
+        lTvq: "TVQ (9,975 %)",
         nota: "Valeurs estimées. La TVQ s'applique au prix sans la TPS. Vérifiez le montant final à la caisse.",
         locale: "fr-CA"
       },
       en: {
         titulo: "Combien Québec: real cost calculator",
-        sub: "GST (5%) + QST (9.975%) + tip, in Quebec",
+        sub: "TPS (5%) + TVQ (9.975%) + tip, in Quebec",
         precoLabel: "Price tag (CA$)",
         gorjetaLabel: "Tip",
         semGorjeta: "No tip",
@@ -306,7 +308,9 @@
         lSub: "Price before taxes",
         lGorjeta: "Tip",
         lTotal: "Total to pay",
-        nota: "Estimated values. QST applies to the price without GST. Check the final amount at the register.",
+        lTps: "TPS (5%)",
+        lTvq: "TVQ (9.975%)",
+        nota: "Estimated values. TVQ applies to the price without TPS. Check the final amount at the register.",
         locale: "en-CA"
       },
       es: {
@@ -322,6 +326,8 @@
         lSub: "Precio antes de impuestos",
         lGorjeta: "Propina",
         lTotal: "Total a pagar",
+        lTps: "TPS (5 %)",
+        lTvq: "TVQ (9,975 %)",
         nota: "Valores estimados. La TVQ se aplica al precio sin la TPS. Confirme el monto final en la caja.",
         locale: "es-CA"
       }
@@ -363,6 +369,8 @@
       document.getElementById("t-l-sub").textContent = t.lSub;
       document.getElementById("t-l-gorjeta").textContent = t.lGorjeta;
       document.getElementById("t-l-total").textContent = t.lTotal;
+      document.getElementById("t-l-tps").textContent = t.lTps;
+      document.getElementById("t-l-tvq").textContent = t.lTvq;
       document.getElementById("t-nota").textContent = t.nota;
       document.querySelectorAll("#langs button").forEach(b =>
         b.classList.toggle("ativo", b.dataset.lang === lang));
