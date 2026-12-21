@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Combien Québec : calculez le prix réel au Québec avec la TPS, la TVQ et le pourboire. Gratuit, en français, anglais et espagnol.">
+  <meta name="description" content="Combien Taxes Québec : calculez le prix réel au Québec avec la TPS, la TVQ et le pourboire. Gratuit, en français, anglais et espagnol.">
   <!-- Após a aprovação do AdSense, cole aqui o script fornecido pelo Google:
        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
-  <title>Combien Québec : calculateur de coût réel</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1f5fbf">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Combien Taxes Québec : calculateur de coût réel</title>
   <style>
     :root {
       --bg: #e8f0fb;
@@ -222,8 +227,8 @@
        com seu ID (ca-pub-XXXXXXXXXXXXXXXX) no <head>. -->
 
   <template id="tpl-a-propos">
-<h1>À propos de Combien Québec</h1>
-  <p>Combien Québec est un outil gratuit qui aide à calculer le prix réel d'un achat au Québec. Au caisse, la TPS (5 %), la TVQ (9,975 %) et le pourboire s'ajoutent au prix affiché. L'outil fait ce calcul en quelques secondes.</p>
+<h1>À propos de Combien Taxes Québec</h1>
+  <p>Combien Taxes Québec est un outil gratuit qui aide à calculer le prix réel d'un achat au Québec. Au caisse, la TPS (5 %), la TVQ (9,975 %) et le pourboire s'ajoutent au prix affiché. L'outil fait ce calcul en quelques secondes.</p>
   <p>Il s'adresse à tout le monde : résidents, nouveaux arrivants, étudiants internationaux et touristes, à toute personne qui veut connaître le montant final avant de payer.</p>
   <p>Le site est disponible en français, en anglais et en espagnol. Les calculs sont des estimations : vérifiez toujours le montant final à la caisse.</p>
   <p><strong>Responsable :</strong> qccompany<br>
@@ -235,7 +240,7 @@
   <p><strong>Dernière mise à jour :</strong> décembre 2026</p>
 
   <h2>Qui nous sommes</h2>
-  <p>Combien Québec est un outil gratuit de calcul (TPS, TVQ et pourboire). Il est exploité par qccompany. Pour toute question : <a href="mailto:qccompanyolive@gmail.com">qccompanyolive@gmail.com</a>.</p>
+  <p>Combien Taxes Québec est un outil gratuit de calcul (TPS, TVQ et pourboire). Il est exploité par qccompany. Pour toute question : <a href="mailto:qccompanyolive@gmail.com">qccompanyolive@gmail.com</a>.</p>
 
   <h2>Données collectées</h2>
   <p>La calculatrice fonctionne entièrement dans votre navigateur. Les montants que vous saisissez ne sont ni enregistrés ni envoyés à nos serveurs.</p>
@@ -278,7 +283,7 @@
 
     const TEXTOS = {
       fr: {
-        titulo: "Combien Québec : calculateur de coût réel",
+        titulo: "Combien Taxes Québec : calculateur de coût réel",
         sub: "TPS (5 %) + TVQ (9,975 %) + pourboire, au Québec",
         precoLabel: "Prix affiché (CA$)",
         gorjetaLabel: "Pourboire",
@@ -296,7 +301,7 @@
         locale: "fr-CA"
       },
       en: {
-        titulo: "Combien Québec: real cost calculator",
+        titulo: "Combien Taxes Québec: real cost calculator",
         sub: "TPS (5%) + TVQ (9.975%) + tip, in Quebec",
         precoLabel: "Price tag (CA$)",
         gorjetaLabel: "Tip",
@@ -314,7 +319,7 @@
         locale: "en-CA"
       },
       es: {
-        titulo: "Combien Québec: calculadora de costo real",
+        titulo: "Combien Taxes Québec: calculadora de costo real",
         sub: "TPS (5 %) + TVQ (9,975 %) + propina, en Quebec",
         precoLabel: "Precio de etiqueta (CA$)",
         gorjetaLabel: "Propina",
@@ -428,6 +433,11 @@
     ordemEl.addEventListener("change", calcular);
 
     aplicarIdioma("fr");
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
   </script>
 </body>
 </html>
