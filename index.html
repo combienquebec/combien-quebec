@@ -92,6 +92,8 @@
       border-color: var(--accent);
     }
     .tips button:hover, .topo button:hover { border-color: var(--accent); }
+    .autre-label { font-size: 0.85rem; font-weight: 500; color: var(--muted); margin: 10px 0 4px; display: block; }
+    #pct-autre { padding: 10px; font-size: 1rem; }
     .resultado {
       margin-top: 22px;
       border-top: 1px dashed var(--border);
@@ -168,7 +170,6 @@
   </style>
 </head>
 <body>
- 
   <div class="anuncio" id="anuncio-topo">Espaço para anúncio</div>
   <main class="card">
     <div class="topo" id="langs">
@@ -188,10 +189,12 @@
     <label id="t-gorjeta-label"></label>
     <div class="tips" id="tips">
       <button type="button" data-pct="0" id="t-btn-zero">Aucun pourboire</button>
+      <button type="button" data-pct="10">10%</button>
       <button type="button" data-pct="15">15%</button>
       <button type="button" data-pct="18" class="ativo">18%</button>
-      <button type="button" data-pct="20">20%</button>
     </div>
+    <label for="pct-autre" class="autre-label" id="t-autre-label"></label>
+    <input type="number" id="pct-autre" min="0" max="100" step="0.5" placeholder="%" inputmode="decimal">
 
     <label for="ordem" id="t-ordem-label"></label>
     <select id="ordem">
@@ -279,6 +282,7 @@
         precoLabel: "Prix affiché (CA$)",
         gorjetaLabel: "Pourboire",
         semGorjeta: "Aucun pourboire",
+        autre: "Autre pourcentage (%)",
         ordemLabel: "Calculer le pourboire",
         optDepois: "Après les taxes",
         optAntes: "Avant les taxes",
@@ -294,6 +298,7 @@
         precoLabel: "Price tag (CA$)",
         gorjetaLabel: "Tip",
         semGorjeta: "No tip",
+        autre: "Other percentage (%)",
         ordemLabel: "Calculate tip",
         optDepois: "After taxes",
         optAntes: "Before taxes",
@@ -309,6 +314,7 @@
         precoLabel: "Precio de etiqueta (CA$)",
         gorjetaLabel: "Propina",
         semGorjeta: "Sin propina",
+        autre: "Otro porcentaje (%)",
         ordemLabel: "Calcular la propina",
         optDepois: "Después de impuestos",
         optAntes: "Antes de impuestos",
@@ -349,6 +355,7 @@
       document.getElementById("t-preco-label").textContent = t.precoLabel;
       document.getElementById("t-gorjeta-label").textContent = t.gorjetaLabel;
       document.getElementById("t-btn-zero").textContent = t.semGorjeta;
+      document.getElementById("t-autre-label").textContent = t.autre;
       document.getElementById("t-ordem-label").textContent = t.ordemLabel;
       document.getElementById("t-opt-depois").textContent = t.optDepois;
       document.getElementById("t-opt-antes").textContent = t.optAntes;
@@ -390,9 +397,19 @@
       if (btn) aplicarIdioma(btn.dataset.lang);
     });
 
+    const pctAutre = document.getElementById("pct-autre");
+    pctAutre.addEventListener("input", () => {
+      const v = parseFloat(pctAutre.value);
+      if (isNaN(v) || v < 0) { gorjetaPct = 0; }
+      else { gorjetaPct = v; }
+      tipsEl.querySelectorAll("button").forEach(b => b.classList.remove("ativo"));
+      calcular();
+    });
+
     tipsEl.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-pct]");
       if (!btn) return;
+      pctAutre.value = "";
       gorjetaPct = Number(btn.dataset.pct);
       tipsEl.querySelectorAll("button").forEach(b => b.classList.toggle("ativo", b === btn));
       calcular();
