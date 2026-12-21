@@ -40,30 +40,31 @@
       display: flex;
       justify-content: flex-end;
       gap: 6px;
-      margin-bottom: 8px;
+      margin: 0 0 14px;
     }
     .faixa {
       background: linear-gradient(135deg, var(--accent), var(--accent-escuro));
       color: #fff;
-      padding: 16px 24px;
+      padding: 14px 24px 20px;
       border-radius: 14px 14px 0 0;
       margin: -24px -24px 20px;
     }
     .faixa h1 { color: #fff; margin: 0; }
     .faixa .sub { color: #dbe7fb; margin: 4px 0 0; }
     .topo button {
-      padding: 6px 10px;
-      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,0.45);
       border-radius: 8px;
-      background: #fff;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
       cursor: pointer;
       font-size: 0.85rem;
     }
     .topo button.ativo {
-      background: var(--accent);
-      color: #fff;
+      background: #fff;
+      color: var(--accent);
       font-weight: 700;
-      border-color: var(--accent);
+      border-color: #fff;
     }
     h1 { font-size: 1.35rem; margin: 0 0 4px; }
     .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 20px; }
@@ -172,13 +173,13 @@
 <body>
   <div class="anuncio" id="anuncio-topo">Espaço para anúncio</div>
   <main class="card">
-    <div class="topo" id="langs">
+
+    <div class="faixa">
+      <div class="topo" id="langs">
       <button type="button" data-lang="fr" class="ativo">Français</button>
       <button type="button" data-lang="en">English</button>
       <button type="button" data-lang="es">Español</button>
     </div>
-
-    <div class="faixa">
       <h1 id="t-titulo"></h1>
       <p class="sub" id="t-sub"></p>
     </div>
